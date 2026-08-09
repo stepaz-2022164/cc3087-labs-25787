@@ -1,3 +1,13 @@
+/*
+Preguntas:
+    1) Al quitar el weight o ancho del articulo este ya no se expande por lo que el espacio sobrente ya no se termina de ocupar
+        y la columna ocupa solo el tamaño exigido por los textos, esto pasa porque el weight es lo que le da flexibilad al contenedor
+
+    2) Porque pensando a futuro, el usar desde ahora modifier va a permitir que el componente se pueda reutilizar, ya que en el caso de utilizar
+        por ejemplo un margen fijo sin modifier, al momento de que se aplique el mismo diseño en otra pantalla de diferente tamaño se cambiaría también el tamaño
+        pensado para la pantalla original.
+ */
+
 package edu.uvg.laboratorios_cc3087_25787.ui.screens
 
 import androidx.compose.foundation.layout.Column

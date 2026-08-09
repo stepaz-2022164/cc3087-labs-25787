@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+//Uso de IA en la definición de la estructura asi como en el espaciado entre los elementos
 @Composable
 fun CustomTopBar(initialLogo: String ,appTitle: String,actionText: String , modifier: Modifier = Modifier) {
     Row(
