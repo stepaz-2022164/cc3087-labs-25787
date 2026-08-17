@@ -31,7 +31,8 @@ fun DeportesScreen(
     var selectedTab by rememberSaveable { mutableStateOf("Para ti") }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showShortReadsOnly by rememberSaveable { mutableStateOf(false) }
-    var applauseCount by rememberSaveable { mutableStateOf(0) }
+    //var applauseCount by rememberSaveable { mutableStateOf(0) }
+    var applauseCount = 0
 
     val derivedArticles = healthAndSportsArticles.filter { articulo ->
         val matchesSearch = articulo.title.contains(searchQuery, ignoreCase = true) ||
