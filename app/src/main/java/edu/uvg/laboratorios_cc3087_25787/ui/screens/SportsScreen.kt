@@ -10,6 +10,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -32,7 +33,8 @@ fun DeportesScreen(
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showShortReadsOnly by rememberSaveable { mutableStateOf(false) }
     //var applauseCount by rememberSaveable { mutableStateOf(0) }
-    var applauseCount = 0
+    //var applauseCount = 0
+    var applauseCount by remember { mutableStateOf(0) }
 
     val derivedArticles = healthAndSportsArticles.filter { articulo ->
         val matchesSearch = articulo.title.contains(searchQuery, ignoreCase = true) ||
