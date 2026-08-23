@@ -1,5 +1,6 @@
 package edu.uvg.laboratorios_cc3087_25787.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,10 +12,24 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun CategoryTabs(activeTab: String, inactiveTab1: String, inactiveTab2: String, modifier: Modifier = Modifier){
-    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(text = activeTab, fontWeight = FontWeight.Bold, color = Color.Black)
-        Text(text = inactiveTab1, fontWeight = FontWeight.Normal, color = Color.Gray)
-        Text(text = inactiveTab2, fontWeight = FontWeight.Normal, color = Color.Gray)
+fun CategoryTabs(
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val tabs = listOf("Para ti", "Siguiendo", "Destacados")
+
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        tabs.forEach { tab ->
+            Text(
+                text = tab,
+                fontWeight = if (selectedTab == tab) FontWeight.Bold else FontWeight.Normal,
+                color = if (selectedTab == tab) Color.Black else Color.Gray,
+                modifier = Modifier.clickable { onTabSelected(tab) }
+            )
+        }
     }
 }

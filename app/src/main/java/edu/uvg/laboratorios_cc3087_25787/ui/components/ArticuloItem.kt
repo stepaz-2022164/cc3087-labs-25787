@@ -51,7 +51,7 @@ fun ArticleItem(article: Article, modifier: Modifier = Modifier) {
                     Text(text = article.author, fontSize = 12.sp)
                 }
 
-                Text(text = "${article.publicationDate} | ${article.readingTime} min",
+                Text(text = "${article.date} | ${article.readingMinutes} min",
                     fontSize = 12.sp)
             }
         }
