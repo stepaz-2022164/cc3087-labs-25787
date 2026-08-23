@@ -167,6 +167,32 @@ fun DeportesContent(
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-fun DeportesScreenPreview() {
-    DeportesScreen()
+fun DeportesContentConResultadosPreview() {
+    DeportesContent(
+        visibleArticles = healthAndSportsArticles,
+        searchQuery = "fuerza",
+        showShortReadsOnly = false,
+        selectedTab = "Para ti",
+        applauseCount = 3,
+        onSearchQueryChange = {},
+        onShortReadsOnlyChange = {},
+        onTabSelected = {},
+        onApplaud = {}
+    )
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun DeportesContentVacioPreview() {
+    DeportesContent(
+        visibleArticles = emptyList(),
+        searchQuery = "una búsqueda sin resultados",
+        showShortReadsOnly = true,
+        selectedTab = "Destacados",
+        applauseCount = 0,
+        onSearchQueryChange = {},
+        onShortReadsOnlyChange = {},
+        onTabSelected = {},
+        onApplaud = {}
+    )
 }
