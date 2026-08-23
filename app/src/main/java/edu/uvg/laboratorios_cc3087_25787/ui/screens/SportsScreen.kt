@@ -51,90 +51,18 @@ fun DeportesScreen(
         matchesSearch && matchesShortReads && matchesTab
     }
 
-    val resultCount = derivedArticles.size
-
-    Column(
+    DeportesContent(
+        visibleArticles = derivedArticles,
+        searchQuery = searchQuery,
+        onSearchQueryChange = { nuevoTexto -> searchQuery = nuevoTexto },
+        showShortReadsOnly = showShortReadsOnly,
+        onShortReadsOnlyChange = { nuevoEstado -> showShortReadsOnly = nuevoEstado },
+        selectedTab = selectedTab,
+        onTabSelected = { nuevaPestana -> selectedTab = nuevaPestana },
+        applauseCount = applauseCount,
+        onApplaud = { applauseCount++ },
         modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp)
-    ) {
-        CustomTopBar(
-            initialLogo = "S",
-            appTitle = "Salud y Deporte",
-            actionText = "Escribir",
-            modifier = Modifier.padding(top = 16.dp)
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        CategoryTabs(
-            selectedTab = selectedTab,
-            onTabSelected = { newTab -> selectedTab = newTab }
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
-            value = searchQuery,
-            onValueChange = { searchQuery = it },
-            label = { Text("Buscar por título o autor") },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true
-        )
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp)
-        ) {
-            Switch(
-                checked = showShortReadsOnly,
-                onCheckedChange = { showShortReadsOnly = it }
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(text = "Solo lecturas cortas")
-
-            Spacer(modifier = Modifier.weight(1f))
-
-            Text(text = "$resultCount resultados", color = Color.Gray)
-        }
-        Box(
-            modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.CenterEnd
-        ) {
-            TextButton(
-                onClick = { applauseCount++ },
-                modifier = Modifier.border(1.dp, Color.Gray, RoundedCornerShape(16.dp))
-            ) {
-                Text(text = "Aplaudir - $applauseCount", color = Color.Black)
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        if (derivedArticles.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(32.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "No se encontraron artículos\nCambia la pestaña, la búsqueda o el filtro.",
-                    textAlign = TextAlign.Center,
-                    color = Color.Gray
-                )
-            }
-        } else {
-            derivedArticles.forEach { article ->
-                ArticleItem(
-                    article = article,
-                    modifier = Modifier.padding(bottom = 16.dp)
-                )
-            }
-        }
-    }
+    )
 }
 
 @Composable
