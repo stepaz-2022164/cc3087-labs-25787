@@ -23,6 +23,7 @@ import edu.uvg.laboratorios_cc3087_25787.data.healthAndSportsArticles
 import edu.uvg.laboratorios_cc3087_25787.ui.components.CategoryTabs
 import edu.uvg.laboratorios_cc3087_25787.ui.components.CustomTopBar
 import edu.uvg.laboratorios_cc3087_25787.data.healthAndSportsArticles
+import edu.uvg.laboratorios_cc3087_25787.model.Article
 import edu.uvg.laboratorios_cc3087_25787.ui.components.ArticleItem
 
 @Composable
@@ -32,8 +33,6 @@ fun DeportesScreen(
     var selectedTab by rememberSaveable { mutableStateOf("Para ti") }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showShortReadsOnly by rememberSaveable { mutableStateOf(false) }
-    // var applauseCount = 0
-    // var applauseCount by remember { mutableStateOf(0) }
     var applauseCount by rememberSaveable { mutableStateOf(0) }
 
     val derivedArticles = healthAndSportsArticles.filter { articulo ->
@@ -52,7 +51,34 @@ fun DeportesScreen(
         matchesSearch && matchesShortReads && matchesTab
     }
 
-    val resultCount = derivedArticles.size
+    DeportesContent(
+        visibleArticles = derivedArticles,
+        searchQuery = searchQuery,
+        onSearchQueryChange = { nuevoTexto -> searchQuery = nuevoTexto },
+        showShortReadsOnly = showShortReadsOnly,
+        onShortReadsOnlyChange = { nuevoEstado -> showShortReadsOnly = nuevoEstado },
+        selectedTab = selectedTab,
+        onTabSelected = { nuevaPestana -> selectedTab = nuevaPestana },
+        applauseCount = applauseCount,
+        onApplaud = { applauseCount++ },
+        modifier = modifier
+    )
+}
+
+@Composable
+fun DeportesContent(
+    visibleArticles: List<Article>,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    showShortReadsOnly: Boolean,
+    onShortReadsOnlyChange: (Boolean) -> Unit,
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
+    applauseCount: Int,
+    onApplaud: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val resultCount = visibleArticles.size
 
     Column(
         modifier = modifier
@@ -70,14 +96,14 @@ fun DeportesScreen(
 
         CategoryTabs(
             selectedTab = selectedTab,
-            onTabSelected = { newTab -> selectedTab = newTab }
+            onTabSelected = onTabSelected
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         OutlinedTextField(
             value = searchQuery,
-            onValueChange = { searchQuery = it },
+            onValueChange = onSearchQueryChange,
             label = { Text("Buscar por título o autor") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true
@@ -91,7 +117,7 @@ fun DeportesScreen(
         ) {
             Switch(
                 checked = showShortReadsOnly,
-                onCheckedChange = { showShortReadsOnly = it }
+                onCheckedChange = onShortReadsOnlyChange
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(text = "Solo lecturas cortas")
@@ -100,12 +126,13 @@ fun DeportesScreen(
 
             Text(text = "$resultCount resultados", color = Color.Gray)
         }
+
         Box(
             modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.CenterEnd
         ) {
             TextButton(
-                onClick = { applauseCount++ },
+                onClick = onApplaud,
                 modifier = Modifier.border(1.dp, Color.Gray, RoundedCornerShape(16.dp))
             ) {
                 Text(text = "Aplaudir - $applauseCount", color = Color.Black)
@@ -114,7 +141,7 @@ fun DeportesScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        if (derivedArticles.isEmpty()) {
+        if (visibleArticles.isEmpty()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -128,7 +155,7 @@ fun DeportesScreen(
                 )
             }
         } else {
-            derivedArticles.forEach { article ->
+            visibleArticles.forEach { article ->
                 ArticleItem(
                     article = article,
                     modifier = Modifier.padding(bottom = 16.dp)
@@ -140,6 +167,32 @@ fun DeportesScreen(
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-fun DeportesScreenPreview() {
-    DeportesScreen()
+fun DeportesContentConResultadosPreview() {
+    DeportesContent(
+        visibleArticles = healthAndSportsArticles,
+        searchQuery = "fuerza",
+        showShortReadsOnly = false,
+        selectedTab = "Para ti",
+        applauseCount = 3,
+        onSearchQueryChange = {},
+        onShortReadsOnlyChange = {},
+        onTabSelected = {},
+        onApplaud = {}
+    )
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun DeportesContentVacioPreview() {
+    DeportesContent(
+        visibleArticles = emptyList(),
+        searchQuery = "una búsqueda sin resultados",
+        showShortReadsOnly = true,
+        selectedTab = "Destacados",
+        applauseCount = 0,
+        onSearchQueryChange = {},
+        onShortReadsOnlyChange = {},
+        onTabSelected = {},
+        onApplaud = {}
+    )
 }
